@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>刘力菲 - 个人主页</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #333;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            animation: fadeIn 1s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #4a90e2 0%, #357abd 100%);
+            color: white;
+            text-align: center;
+            padding: 3rem 2rem;
+            position: relative;
+        }
+        
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .profile-photo {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            border: 5px solid #fff;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 2rem auto;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        
+        .profile-photo:hover {
+            transform: scale(1.05);
+        }
+        
+        .profile-photo::after {
+            content: "点击上传照片";
+            position: absolute;
+            bottom: -30px;
+            font-size: 0.9rem;
+            color: #4a90e2;
+        }
+        
+        .info-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            padding: 3rem;
+        }
+        
+        .info-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+        
+        .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            border-color: #4a90e2;
+        }
+        
+        .info-card h3 {
+            color: #4a90e2;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .info-card .icon {
+            font-size: 1.5rem;
+        }
+        
+        .info-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+        }
+        
+        .info-card.expanded .info-content {
+            max-height: 500px;
+        }
+        
+        .info-content p {
+            line-height: 1.8;
+            color: #666;
+            margin-bottom: 0.5rem;
+        }
+        
+        .hobby-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+        
+        .hobby-tag {
+            background: linear-gradient(135deg, #4a90e2, #357abd);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            transition: transform 0.2s ease;
+        }
+        
+        .hobby-tag:hover {
+            transform: scale(1.1);
+        }
+        
+        .photo-gallery {
+            background: white;
+            margin: 3rem;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .photo-gallery h3 {
+            color: #4a90e2;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-size: 1.8rem;
+        }
+        
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .photo-placeholder {
+            aspect-ratio: 1;
+            background: #f0f8ff;
+            border: 2px dashed #4a90e2;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .photo-placeholder:hover {
+            background: #e6f3ff;
+            border-color: #357abd;
+        }
+        
+        .photo-placeholder::after {
+            content: "照片区域";
+            color: #4a90e2;
+            font-size: 0.9rem;
+        }
+        
+        .footer {
+            background: #4a90e2;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .click-indicator {
+            background: rgba(74, 144, 226, 0.1);
+            color: #4a90e2;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            text-align: center;
+            margin-top: 1rem;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .info-section {
+                grid-template-columns: 1fr;
+                padding: 2rem 1rem;
+            }
+            
+            .photo-gallery {
+                margin: 2rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>刘力菲</h1>
+            <div class="profile-photo">
+                <img src="C:\Users\11987\Desktop\pt.png" alt="个人照片" style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover;">
+            </div>
+            <div class="click-indicator">点击下方卡片查看详细信息</div>
+        </header>
+        
+        <section class="info-section">
+            <div class="info-card" onclick="toggleCard(this)">
+                <h3><span class="icon">👤</span>基本信息</h3>
+                <div class="info-content">
+                    <p><strong>姓名：</strong>刘力菲</p>
+                    <p><strong>性别：</strong>女</p>
+                    <p><strong>生日：</strong>2006年10月18日</p>
+                    <p><strong>籍贯：</strong>湖北宜昌</p>
+                </div>
+            </div>
+            
+            <div class="info-card" onclick="toggleCard(this)">
+                <h3><span class="icon">📞</span>联系方式</h3>
+                <div class="info-content">
+                    <p><strong>电话：</strong>17707179919</p>
+                    <p><strong>微信：</strong>可提供</p>
+                    <p><strong>邮箱：</strong>可提供</p>
+                </div>
+            </div>
+            
+            <div class="info-card" onclick="toggleCard(this)">
+                <h3><span class="icon">🎓</span>教育背景</h3>
+                <div class="info-content">
+                    <p><strong>在读学校：</strong>武汉理工大学</p>
+                    <p><strong>专业：</strong>可提供</p>
+                    <p><strong>年级：</strong>可提供</p>
+                </div>
+            </div>
+            
+            <div class="info-card" onclick="toggleCard(this)">
+                <h3><span class="icon">🎯</span>兴趣爱好</h3>
+                <div class="info-content">
+                    <p><strong>爱好：</strong></p>
+                    <div class="hobby-tags">
+                        <span class="hobby-tag">📺 看动漫</span>
+                        <span class="hobby-tag">📚 读书</span>
+                        <span class="hobby-tag">🏪 探店</span>
+                        <span class="hobby-tag">🎵 听歌</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="photo-gallery">
+            <h3>📸 照片墙</h3>
+            <p style="text-align: center; color: #666; margin-bottom: 1rem;">点击下方区域可粘贴照片</p>
+            <div class="photo-grid">
+                <div class="photo-placeholder" onclick="pastePhoto(this)"></div>
+                <div class="photo-placeholder" onclick="pastePhoto(this)"></div>
+                <div class="photo-placeholder" onclick="pastePhoto(this)"></div>
+                <div class="photo-placeholder" onclick="pastePhoto(this)"></div>
+                <div class="photo-placeholder" onclick="pastePhoto(this)"></div>
+                <div class="photo-placeholder" onclick="pastePhoto(this)"></div>
+            </div>
+        </section>
+        
+        <footer class="footer">
+            <p>&copy; 2024 刘力菲的个人主页 | 用心记录生活的美好瞬间</p>
+        </footer>
+    </div>
+    
+    <script>
+        function toggleCard(card) {
+            card.classList.toggle('expanded');
+            
+            // 关闭其他卡片
+            const allCards = document.querySelectorAll('.info-card');
+            allCards.forEach(c => {
+                if (c !== card && c.classList.contains('expanded')) {
+                    c.classList.remove('expanded');
+                }
+            });
+        }
+        
+        function pastePhoto(element) {
+            // 尝试从剪贴板粘贴图片
+            navigator.clipboard.read().then(items => {
+                for (let item of items) {
+                    for (let type of item.types) {
+                        if (type.startsWith('image/')) {
+                            item.getType(type).then(blob => {
+                                const url = URL.createObjectURL(blob);
+                                const img = document.createElement('img');
+                                img.src = url;
+                                img.style.width = '100%';
+                                img.style.height = '100%';
+                                img.style.objectFit = 'cover';
+                                img.style.borderRadius = '8px';
+                                
+                                element.innerHTML = '';
+                                element.appendChild(img);
+                                element.style.border = 'none';
+                            });
+                            return;
+                        }
+                    }
+                }
+                // 如果没有图片，显示提示
+                alert('请先复制图片到剪贴板，然后点击此处粘贴');
+            }).catch(err => {
+                // 如果剪贴板API不可用，显示替代方案
+                const input = document.createElement('input');
+                input.type = 'file';
+                input.accept = 'image/*';
+                input.onchange = function(e) {
+                    const file = e.target.files[0];
+                    if (file) {
+                        const reader = new FileReader();
+                        reader.onload = function(e) {
+                            const img = document.createElement('img');
+                            img.src = e.target.result;
+                            img.style.width = '100%';
+                            img.style.height = '100%';
+                            img.style.objectFit = 'cover';
+                            img.style.borderRadius = '8px';
+                            
+                            element.innerHTML = '';
+                            element.appendChild(img);
+                            element.style.border = 'none';
+                        };
+                        reader.readAsDataURL(file);
+                    }
+                };
+                input.click();
+            });
+        }
+        
+        // 页面加载动画
+        window.addEventListener('load', function() {
+            const cards = document.querySelectorAll('.info-card');
+            cards.forEach((card, index) => {
+                card.style.animation = `fadeIn 0.5s ease-in-out ${index * 0.1}s both`;
+            });
+        });
+        
+        // 添加键盘快捷键支持
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                // ESC键关闭所有展开的卡片
+                document.querySelectorAll('.info-card.expanded').forEach(card => {
+                    card.classList.remove('expanded');
+                });
+            }
+        });
+    </script>
+</body>
+</html>
